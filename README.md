@@ -1,24 +1,47 @@
-# Currency Converter - Full Stack Application
+# ExchangeFlow - Modern Currency Converter
 
-A modern, full-stack currency converter application with real-time exchange rates.
+A modern, full-stack currency converter application with real-time exchange rates, user authentication, and personalized conversion history.
 
-## 🏗 Tech Stack
+## Tech Stack
 
-- **Frontend**: React + Vite + TailwindCSS
-- **Backend**: Node.js + Express
-- **Database**: SQLite (better-sqlite3)
-- **API**: Frankfurter.app
+### Frontend
+- **React** (v19.1.1) - UI library for building interactive user interfaces
+- **Vite** (v7.1.7) - Next-generation build tool for faster development
+- **TailwindCSS** (v4.1.16) - Utility-first CSS framework for styling
+- **PostCSS** & **Autoprefixer** - CSS processing and optimization
 
-## ✨ Features
+### Backend
+- **Node.js** - JavaScript runtime environment
+- **Express** (v4.18.2) - Web application framework for REST API
+- **SQLite3** (v5.1.7) - Embedded relational database
+- **JWT** (jsonwebtoken v9.0.2) - Token-based authentication
+- **bcryptjs** (v3.0.3) - Secure password hashing
+- **CORS** (v2.8.5) - Cross-origin resource sharing middleware
+- **cookie-parser** (v1.4.7) - Cookie parsing middleware
 
-- 💱 Real-time currency conversion
-- 🔄 Swap currencies with one click
-- 🌙 Dark/Light mode toggle
-- 📊 Conversion history
-- 🎨 Clean, modern UI with TailwindCSS
-- 💾 SQLite database for storing conversion history
+### External APIs
+- **Frankfurter API** - Free real-time currency exchange rates API
 
-## 🚀 Getting Started
+## Features
+
+### Core Features
+- **Real-time Currency Conversion** - Convert between 30+ currencies using live exchange rates
+- **Currency Swap** - Instantly swap source and target currencies with one click
+- **Dark/Light Mode** - Persistent theme toggle for comfortable viewing
+- **Conversion History** - Track your recent conversions with timestamps and rates
+
+### User Authentication
+- **User Registration & Login** - Secure JWT-based authentication system
+- **User Profiles** - Personalized experience with user-specific data
+- **Password Security** - Bcrypt password hashing for secure storage
+
+### Advanced Features
+- **Favorite Currency Pairs** - Save frequently used pairs for quick access
+- **Multi-Currency Converter** - Convert to multiple currencies simultaneously (2-8 currencies)
+- **Analytics Dashboard** - Visualize conversion patterns, top currency pairs, and daily activity
+- **Persistent Storage** - All data stored in SQLite database with user-specific isolation
+
+## Getting Started
 
 ### Prerequisites
 
@@ -58,13 +81,31 @@ npm run dev
 ```
 
 
-## 📡 API Endpoints
+## API Endpoints
 
+### Authentication
+- `POST /api/auth/register` - Register new user
+- `POST /api/auth/login` - Login user
+- `GET /api/auth/me` - Get current user profile (requires JWT)
+
+### Currency Conversion
 - `GET /api/currencies` - Get all available currencies
 - `POST /api/convert` - Convert currency (body: `{from, to, amount}`)
-- `GET /api/history?limit=10` - Get conversion history
+- `POST /api/convert/multi` - Multi-currency conversion (body: `{from, toCurrencies[], amount}`)
 
-## 🎨 Features Showcase
+### History & Analytics
+- `GET /api/history?limit=10` - Get conversion history
+- `GET /api/history/all` - Get all user conversions
+- `DELETE /api/history` - Clear conversion history
+- `GET /api/stats` - Get database statistics
+- `GET /api/analytics` - Get user analytics dashboard (requires JWT)
+
+### Favorites
+- `GET /api/favorites` - Get favorite currency pairs (requires JWT)
+- `POST /api/favorites` - Add favorite pair (requires JWT)
+- `DELETE /api/favorites` - Remove favorite pair (requires JWT)
+
+## Features Showcase
 
 ### Currency Conversion
 - Select from 30+ currencies
@@ -80,7 +121,7 @@ npm run dev
 - Stored in SQLite database
 - Shows timestamp and exchange rate
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 currency-converter/
@@ -100,58 +141,3 @@ currency-converter/
 └── README.md
 ```
 
-## 🛠 Technologies Used
-
-- **React**: UI library
-- **Vite**: Build tool
-- **TailwindCSS**: Utility-first CSS framework
-- **Express**: Web framework for Node.js
-- **SQLite3**: SQLite database driver
-- **Frankfurter API**: Free currency exchange rates API
-
-## 🚀 Deployment
-
-### Option 1: Render (Recommended - Free)
-
-**Backend:**
-1. Sign up at [Render.com](https://render.com)
-2. New → Web Service → Connect GitHub repo
-3. Settings:
-   - **Root Directory:** `backend`
-   - **Build Command:** `npm install`
-   - **Start Command:** `npm start`
-4. Deploy and copy the URL
-
-**Frontend:**
-1. Update API URL in `frontend/src/App.jsx`:
-   ```javascript
-   const API_URL = 'https://your-backend.onrender.com';
-   ```
-2. New → Static Site
-3. Settings:
-   - **Root Directory:** `frontend`
-   - **Build Command:** `npm install && npm run build`
-   - **Publish Directory:** `dist`
-4. Deploy
-
-### Option 2: Railway (Easiest)
-
-1. Visit [Railway.app](https://railway.app)
-2. Deploy from GitHub → Select repo
-3. Auto-detects both services
-4. Deploy!
-
-### Option 3: Local Production Build
-
-**Backend:**
-```bash
-cd backend
-npm start
-```
-
-**Frontend:**
-```bash
-cd frontend
-npm run build
-npm run preview
-```

@@ -1,19 +1,27 @@
 {
-  "name": "backend",
+  "name": "exchangeflow-backend",
   "version": "1.0.0",
-  "description": "Currency Converter Backend",
+  "description": "ExchangeFlow Backend API",
   "main": "server.js",
   "type": "module",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "db:view": "node db-viewer.js",
+    "db:seed": "node db-seed.js",
+    "db:migrate": "node migrate-db.js",
+    "db:users": "node db-users.js",
+    "db:user": "node db-user-detail.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "express": "^4.18.2",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
     "sqlite3": "^5.1.7"
   }
 }

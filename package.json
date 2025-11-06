@@ -1,0 +1,16 @@
+{
+  "name": "exchangeflow",
+  "version": "1.0.0",
+  "description": "ExchangeFlow - Modern currency converter application",
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix frontend",
+    "start:backend": "npm start --prefix backend",
+    "start:frontend": "npm run dev --prefix frontend",
+    "dev": "concurrently \"npm run start:backend\" \"npm run start:frontend\"",
+    "db:view": "npm run db:view --prefix backend",
+    "db:seed": "npm run db:seed --prefix backend"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
